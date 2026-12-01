@@ -17,7 +17,9 @@ print("\nExercise 1")
 print(region_revenue)
 
 plt.figure(figsize=(8, 5))
-plt.bar(region_revenue["region"], region_revenue["revenue"], color="steelblue")
+# Exercise 5: Seaborn version
+# Seaborn allows me to create a chart directly from the DataFrame.
+sns.barplot(data=region_revenue, x="region", y="revenue", color="steelblue")
 plt.title("Total Revenue by Region")
 plt.xlabel("Region")
 plt.ylabel("Revenue ($)")
@@ -92,3 +94,23 @@ plt.savefig("charts/q4_custom.png", dpi=150)
 plt.close()
 # Electronics generated the most revenue at $622,376.87.
 # The business could prioritize keeping electronics in stock.
+
+# Exercise 6: Multiple aggregations
+
+print("\nExercise 6")
+
+region_summary = df.groupby("region").agg(
+    total_revenue=("revenue", "sum"),
+    order_count=("revenue", "size")
+)
+
+region_summary["average_order_value"] = (
+    region_summary["total_revenue"] / region_summary["order_count"]
+)
+
+print(region_summary.round(2))
+
+print("Most orders:", region_summary["order_count"].idxmax())
+print("Highest average order value:", region_summary["average_order_value"].idxmax())
+# South had the most orders with 1,465.
+# North had the highest average order value at $454.00.
