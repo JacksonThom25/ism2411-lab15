@@ -1,6 +1,22 @@
 # ISM2411 Lab 15
 # Jackson Thom
 
+# Self-Assessment
+#
+# 1. I think the charts are easy to understand because they
+# have clear titles, labels, and appropriate chart types.
+#
+# 2. South generated $605,454.95 in revenue, which was
+# 28.61% above the average across the four known regions.
+# December generated $199,684.11 in revenue, which was
+# 26.48% above the monthly average.
+# The mean order size was $409.32, compared to a median
+# of $144.99, suggesting a right-skewed distribution.
+#
+# 3. The hardest part was choosing the right chart for
+# each question and interpreting the results in a way
+# that would be useful to a business.
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
